@@ -30,6 +30,7 @@ const frames = [
   ['coupe', 'Спорткар в открытом гараже']
 ];
 const cover = document.querySelector('#cover');
+const filmControls = document.querySelector('.film-control');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 let progressFrame;
 function updateProgress() {
@@ -59,7 +60,9 @@ async function changeFrame(step) {
       incoming.sizes = cover.sizes;
       incoming.srcset = 'media/' + file + '-720.jpg 720w, media/' + file + '.jpg 1500w';
       incoming.src = 'media/' + file + '.jpg';
-      await incoming.decode();
+      filmControls.setAttribute('aria-busy', 'true');
+      try { await incoming.decode(); }
+      finally { filmControls.removeAttribute('aria-busy'); }
       if (requested !== target) continue;
       cover.after(incoming);
       if (!reduced.matches) {
@@ -84,26 +87,32 @@ async function changeFrame(step) {
 document.querySelector('#prev').addEventListener('click', () => changeFrame(-1));
 document.querySelector('#next').addEventListener('click', () => changeFrame(1));
 const hero = document.querySelector('.hero');
+const sceneFrames = cover.parentElement;
 const finePointer = matchMedia('(hover:hover) and (pointer:fine)');
 hero.addEventListener('pointermove', event => {
   if (finePointer.matches && !reduced.matches) {
     const rect = hero.getBoundingClientRect();
-    cover.style.setProperty('--shift', ((event.clientY - rect.top) / rect.height - .5) * 10 + 'px');
+    sceneFrames.style.setProperty('--shift', ((event.clientY - rect.top) / rect.height - .5) * 10 + 'px');
   }
 });
-hero.addEventListener('pointerleave', () => cover.style.removeProperty('--shift'));
+hero.addEventListener('pointerleave', () => sceneFrames.style.removeProperty('--shift'));
 const slider = document.querySelector('#slider');
 slider.addEventListener('input', () => slider.parentElement.style.setProperty('--pos', slider.value + '%'));
 const service = document.querySelector('#service');
 
 const output = document.querySelector('output');
 const form = document.querySelector('form');
-form.addEventListener('change', () => output.textContent = '');
+const submit = form.querySelector('button[type="submit"]');
+form.addEventListener('change', () => {
+  output.textContent = '';
+  submit.disabled = false;
+});
 form.addEventListener('submit', event => {
   event.preventDefault();
   output.textContent = 'Демо завершено. ' + service.selectedOptions[0].text + ' · ' + form.elements.time.value + '. Визит не забронирован. Данные не отправлены.';
+  submit.disabled = true;
 });
-if ('IntersectionObserver' in window) {
+if (!(window.gsap && window.ScrollTrigger) && 'IntersectionObserver' in window) {
   const observer = new IntersectionObserver(entries => entries.forEach(entry => {
     if (entry.isIntersecting) {
       if (!reduced.matches) entry.target.classList.add('reveal');
@@ -140,9 +149,8 @@ document.addEventListener('click', async event => {
   if (signal.aborted) return;
 
   const start = window.scrollY;
-  const headerHeight = document.querySelector('header').offsetHeight;
   const limit = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-  const end = Math.max(0, Math.min(limit, start + target.getBoundingClientRect().top - headerHeight));
+  const end = Math.max(0, Math.min(limit, start + target.getBoundingClientRect().top));
   const distance = end - start;
   const duration = reduced.matches ? 0 : Math.min(1200, 800 + Math.abs(distance) * .14);
   let lastFrame;

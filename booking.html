@@ -5,6 +5,7 @@
 <title>Демонстрационная запись — AQUA</title>
 <link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="commercial.css">
 <script defer src="commercial.js"></script>
+<script defer src="vendor/gsap/gsap.min.js"></script><script defer src="vendor/gsap/ScrollTrigger.min.js"></script><script defer src="vendor/gsap/SplitText.min.js"></script><script defer src="motion-gsap.js"></script>
 </head><body class="aq-page" id="top">
 <a class="skip" href="#main">К содержанию</a>
 <header><div class="frame topbar"><a class="brand" href="index.html" aria-label="AQUA — главная"><img src="mark.svg" alt="" width="39" height="32">AQUA</a>
@@ -28,9 +29,9 @@
 <label><input type="radio" name="time" value="14:00">14:00</label>
 <label><input type="radio" name="time" value="18:00">18:00</label></div></fieldset></div>
 <div data-aq-step hidden inert><h2 tabindex="-1">Проверьте детали</h2><dl class="aq-summary" data-aq-summary></dl></div>
-<div data-aq-step hidden inert><h2 tabindex="-1">Демозапись завершена</h2><p>Визит не забронирован, данные не отправлены.</p><dl class="aq-summary" data-aq-summary></dl></div>
+<div data-aq-step data-complete hidden inert><h2 tabindex="-1">Демозапись завершена</h2><p>Визит не забронирован, данные не отправлены.</p><dl class="aq-summary" data-aq-summary></dl></div>
 <p id="aq-form-error" role="alert"></p>
-<div class="aq-actions"><button class="aq-secondary" type="button" data-aq-back hidden>← Назад</button><button class="btn" type="submit" data-aq-next>Далее →</button></div></form>
+<div class="aq-actions"><button class="aq-secondary" type="button" data-aq-back hidden><span aria-hidden="true">←</span> Назад</button><button class="btn" type="submit" data-aq-next>Далее <span aria-hidden="true">→</span></button></div></form>
 <noscript>Включите JavaScript, чтобы пройти пошаговую демозапись.</noscript>
 <aside class="aq-estimate"><p class="kicker">СЦЕНАРИЙ ВИЗИТА</p><h2>Перед уходом</h2><p>Для мойки достаточно выбрать удобный слот. Перед коррекцией или покрытием полезно оставить время на осмотр лака.</p><a class="aq-link" href="approach.html">Как проходит осмотр <span aria-hidden="true">↗</span></a></aside></section>
 </main>

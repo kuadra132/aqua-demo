@@ -91,7 +91,7 @@ if (aqForm) {
     const back = aqForm.querySelector('[data-aq-back]');
     const next = aqForm.querySelector('[data-aq-next]');
     const stepNames = ['Программа','Время','Проверка'];
-    const nextLabels = ['Далее →','К проверке →','Завершить демозапись ↗','Начать заново ↗'];
+    const nextLabels = ['Далее','К проверке','Завершить демозапись','Начать заново'];
     let step = 0;
     let animation;
     aqForm.noValidate = true;
@@ -129,7 +129,8 @@ if (aqForm) {
       steps.forEach((panel, i) => { panel.hidden = panel.inert = i !== index; });
       stepLabel.textContent = index === 3 ? 'Выбор завершён' : 'Шаг ' + (index + 1) + ' из 3 · ' + stepNames[index];
       back.hidden = index === 0 || index === 3;
-      next.textContent = nextLabels[index];
+      next.firstChild.textContent = nextLabels[index] + ' ';
+      next.querySelector('span').textContent = index < 2 ? '→' : index === 2 ? '↗' : '↻';
       const heading = steps[index].querySelector('h2');
       heading.focus();
       if (!aqReduced.matches) animation = steps[index].animate(

@@ -712,19 +712,13 @@ footer p {
 
 /* Premium finish pass: depth, progress and calmer state changes. */
 .scroll-progress { position:fixed; inset:0 0 auto; height:3px; z-index:10; pointer-events:none; background:transparent; }
-.scroll-progress span { display:block; width:100%; height:100%; background:var(--accent); transform:scaleX(0); transform-origin:left; box-shadow:0 0 16px #70e5df80; }
-.hero::before { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; background:linear-gradient(115deg,transparent 0 41%,#70e5df0d 41.1%,transparent 41.3%),linear-gradient(180deg,transparent 0 70%,#70e5df09); mix-blend-mode:screen; }
+.scroll-progress span { display:block; width:100%; height:100%; background:var(--accent); transform:scaleX(0); transform-origin:left; }
 .hero h1 { text-wrap:balance; }
 .scene img { transition:transform 900ms var(--motion-ease),filter 700ms var(--motion-ease); }
-.btn { transition:background var(--micro),transform var(--micro),box-shadow var(--micro); }
-.btn:hover { box-shadow:0 10px 28px #70e5df24; }
-.services article { transition:transform var(--motion-widget) var(--motion-ease),border-color var(--motion-micro),opacity var(--motion-reveal) var(--motion-ease); }
-.services article:is(:hover,:focus-within) { transform:translateY(-5px); }
-.services article:not(:first-child):is(:hover,:focus-within) { border-color:var(--accent); }
 .philosophy img { filter:saturate(.72) contrast(1.04); transition:filter var(--motion-widget),transform 900ms var(--motion-ease); }
 .philosophy:hover img { filter:saturate(.92) contrast(1.06); transform:scale(1.025); }
 @media(prefers-reduced-motion:reduce) {
-  .services article:is(:hover,:focus-within),.philosophy:hover img { transform:none; }
+  .philosophy:hover img { transform:none; }
 }
 
 /* AQUA 2.0 GSAP surfaces. */
@@ -738,7 +732,6 @@ footer p {
 
 /* Premium AQUA motion language: immediate, elastic, technology-led. */
 :root { --motion-ease: cubic-bezier(.16,.84,.24,1); --motion-micro: 200ms; --motion-widget: 380ms; --motion-reveal: 620ms; --motion-nav: 900ms; }
-:is(.btn,.header-cta,.quiet,.film-control button,.menu,.service-body a,.slots span,select) { will-change: transform; }
 :is(.btn,.header-cta,.film-control button,.menu,.service-body a):active { transform:scale(.965); transition-duration:var(--motion-micro); }
 .scene,.service-photo,.gallery figure { overflow:hidden; }
 .scene img,.service-photo img,.gallery figure>img { transition:transform 720ms var(--motion-ease), clip-path 720ms var(--motion-ease); }
@@ -778,11 +771,9 @@ footer p {
 /* Editorial details and interaction states */
 .scene .previous-frame { position:absolute; inset:0 }
 .scene img { object-position:58% 47% }
-.services { counter-reset:program }
-.services article { counter-increment:program; display:flex; flex-direction:column }
-.service-photo { position:relative; overflow:hidden; aspect-ratio:2.05 }
-.service-photo img { display:block; width:100%; height:100%; object-fit:cover; transition:transform .48s ease }
-.service-photo::after { content:"0" counter(program); position:absolute; left:16px; top:14px; padding:3px 9px; border:1px solid #ffffff80; color:white; background:#101818cb; font:14px/1.6 Oswald }
+.service-photo { margin:0; }
+.service-photo img { display:block; width:100%; aspect-ratio:1.13; object-fit:cover; }
+.service-photo figcaption { color:var(--muted); font-size:.8rem; padding-top:.7rem; }
 .service-body { display:flex; flex-direction:column; flex:1 }
 .service-body a { margin-top:auto }
 .service-body p { padding-bottom:20px }
@@ -871,31 +862,28 @@ output:not(:empty) { animation:confirm 380ms var(--motion-ease) both }
 .divider b { transition:background-color var(--micro) }
 
 /* One process photograph anchors the service index. */
-.services { grid-template-columns:1.04fr 1fr; gap:0 clamp(28px,4vw,68px) }
-.services article { background:transparent; border:0 }
-.services article:first-child { grid-row:span 2 }
-.services article:first-child .service-body { padding:19px 0 0 }
-.services article:not(:first-child) { border-top:1px solid var(--line); padding:18px 0; position:relative }
-.services article:not(:first-child)::before {
-  content:"0" counter(program); position:absolute; left:0; top:20px;
-  color:var(--muted); font:400 17px/1.4 Oswald;
-}
-.services article:not(:first-child) .service-body { padding:0 0 0 48px; flex:1 }
-.service-body h3 { margin:8px 0 9px }
-.service-body a { min-height:46px; padding-top:8px }
-.service-photo { aspect-ratio:2.5 }
-.service-photo img { object-position:center 54%; filter:saturate(.8) }
+.service-layout { display:grid; grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr); gap:clamp(24px,6vw,104px); align-items:start; }
+.services { display:block; border-bottom:1px solid var(--line); }
+.services article { background:transparent; border:0; border-top:1px solid var(--line); }
+.service-body { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:5px 16px; align-items:start; padding:clamp(15px,2vw,27px) 0; }
+.service-body h3 { margin:0; grid-column:1; font-family:Oswald,sans-serif; font-weight:500; letter-spacing:-.02em; }
+.service-body p { padding:0; grid-column:1; }
+.service-body a { grid-column:2; grid-row:2 / span 2; align-self:center; gap:10px; white-space:nowrap; min-height:44px; margin:0; padding:0; border:0; }
+.service-body a strong { font-variant-numeric:tabular-nums; }
+.service-photo img { object-position:center 54%; filter:saturate(.8); }
 .section-head>p,.booking .split>div:first-child>p:last-child { max-width:36ch; text-wrap:pretty }
 .intro,.service-body p,.steps p,figcaption p { text-wrap:pretty }
 .philosophy h2 { text-wrap:balance }
 footer .quiet { padding-block:8px }
 @media(max-width:700px) {
-  .services { grid-template-columns:1fr; gap:12px }
-  .services article:first-child { grid-row:auto; padding-bottom:12px }
-  .services article:not(:first-child) .service-body { padding-left:36px }
-  .service-photo { aspect-ratio:1.95 }
+  .service-layout { grid-template-columns:1fr; }
+  .service-photo img { aspect-ratio:1.72; }
   .gallery figcaption { padding-top:13px }
   footer { display:grid; grid-template-columns:1fr auto }
   footer>div:nth-child(2) { grid-column:1 }
   footer .quiet { grid-column:2; grid-row:1; align-self:start }
+}
+@media(max-width:450px) {
+  .service-body { grid-template-columns:1fr; }
+  .service-body a { grid-area:auto; justify-self:start; }
 }

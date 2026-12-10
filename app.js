@@ -1,0 +1,167 @@
+const menu = document.querySelector('.menu');
+const nav = document.querySelector('#navigation');
+const progress = document.querySelector('.scroll-progress span');
+function toggleMenu(open) {
+  nav.classList.toggle('open', open);
+  menu.setAttribute('aria-expanded', String(open));
+  menu.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+}
+menu.addEventListener('click', () => toggleMenu(menu.getAttribute('aria-expanded') !== 'true'));
+document.addEventListener('click', event => {
+  if (!menu.contains(event.target)) toggleMenu(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && nav.classList.contains('open')) {
+    toggleMenu(false);
+    menu.focus();
+  }
+});
+const frames = [
+  ['detail', 'Решётка Bentley под слоем пены'],
+  ['wash', 'Ручная мойка кузова струёй воды'],
+  ['coupe', 'Спорткар в открытом гараже']
+];
+const cover = document.querySelector('#cover');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+let progressFrame;
+function updateProgress() {
+  progressFrame = undefined;
+  const max = document.documentElement.scrollHeight - innerHeight;
+  progress.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+}
+window.addEventListener('scroll', () => {
+  if (progressFrame === undefined) progressFrame = requestAnimationFrame(updateProgress);
+}, {passive:true});
+window.addEventListener('resize', updateProgress, {passive:true});
+updateProgress();
+let current = 0;
+let requested = 0;
+let switching = false;
+async function changeFrame(step) {
+  requested = (requested + step + frames.length) % frames.length;
+  if (switching) return;
+  switching = true;
+  try {
+    while (current !== requested) {
+      const target = requested;
+      const [file, description] = frames[target];
+      const incoming = new Image();
+      incoming.alt = '';
+      incoming.className = 'previous-frame';
+      incoming.sizes = cover.sizes;
+      incoming.srcset = 'media/' + file + '-720.jpg 720w, media/' + file + '.jpg 1500w';
+      incoming.src = 'media/' + file + '.jpg';
+      await incoming.decode();
+      if (requested !== target) continue;
+      cover.after(incoming);
+      if (!reduced.matches) {
+        const fade = incoming.animate([{opacity:0},{opacity:1}], {
+          duration:820, easing:'cubic-bezier(.3,0,.2,1)'
+        });
+        await fade.finished;
+      }
+      cover.srcset = incoming.srcset;
+      cover.src = incoming.src;
+      cover.alt = description;
+      current = target;
+      document.querySelector('#count').textContent = String(current + 1).padStart(2, '0');
+      try { await cover.decode(); } finally { incoming.remove(); }
+    }
+  } catch {
+    requested = current;
+  } finally {
+    switching = false;
+  }
+}
+document.querySelector('#prev').addEventListener('click', () => changeFrame(-1));
+document.querySelector('#next').addEventListener('click', () => changeFrame(1));
+const hero = document.querySelector('.hero');
+const finePointer = matchMedia('(hover:hover) and (pointer:fine)');
+hero.addEventListener('pointermove', event => {
+  if (finePointer.matches && !reduced.matches) {
+    const rect = hero.getBoundingClientRect();
+    cover.style.setProperty('--shift', ((event.clientY - rect.top) / rect.height - .5) * 10 + 'px');
+  }
+});
+hero.addEventListener('pointerleave', () => cover.style.removeProperty('--shift'));
+const slider = document.querySelector('#slider');
+slider.addEventListener('input', () => slider.parentElement.style.setProperty('--pos', slider.value + '%'));
+const service = document.querySelector('#service');
+
+const output = document.querySelector('output');
+document.querySelectorAll('[data-service]').forEach(link => link.addEventListener('click', () => {
+  service.value = link.dataset.service;
+  output.textContent = '';
+}));
+const form = document.querySelector('form');
+form.addEventListener('change', () => output.textContent = '');
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  output.textContent = 'Демо завершено. ' + service.selectedOptions[0].text + ' · ' + form.elements.time.value + '. Визит не забронирован. Данные не отправлены.';
+});
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      if (!reduced.matches) entry.target.classList.add('reveal');
+      observer.unobserve(entry.target);
+    }
+  }), {threshold:.12});
+  document.querySelectorAll('.section-head h2,.section-head>p,.services article,.inspection,.philosophy h2').forEach(el => observer.observe(el));
+}
+
+let activeScroll;
+document.addEventListener('click', async event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (!link || event.defaultPrevented || event.button !== 0 ||
+      event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const target = document.getElementById(link.hash.slice(1));
+  if (!target) return;
+  event.preventDefault();
+  activeScroll?.abort();
+  const controller = new AbortController();
+  activeScroll = controller;
+  const {signal} = controller;
+  const cancel = () => controller.abort();
+  for (const type of ['wheel', 'touchstart', 'pointerdown', 'popstate']) {
+    window.addEventListener(type, cancel, {passive:true, signal});
+  }
+  window.addEventListener('keydown', key => {
+    if (['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' ','Escape','Tab'].includes(key.key)) cancel();
+  }, {signal});
+
+  if (nav.classList.contains('open')) {
+    toggleMenu(false);
+    await Promise.allSettled(nav.getAnimations().map(animation => animation.finished));
+  }
+  if (signal.aborted) return;
+
+  const start = window.scrollY;
+  const headerHeight = document.querySelector('header').offsetHeight;
+  const limit = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  const end = Math.max(0, Math.min(limit, start + target.getBoundingClientRect().top - headerHeight));
+  const distance = end - start;
+  const duration = reduced.matches ? 380 : Math.min(1200, 800 + Math.abs(distance) * .14);
+  let lastFrame;
+  let elapsed = 0;
+  function advance(now) {
+    if (signal.aborted) return;
+    // Delayed frames must not consume the entire visible transition.
+    if (lastFrame !== undefined) elapsed += Math.min(64, Math.max(0, now - lastFrame));
+    lastFrame = now;
+    const t = Math.abs(distance) < 1 ? 1 : Math.min(1, elapsed / duration);
+    const progress = t * t * (3 - 2 * t);
+    window.scrollTo({top:start + distance * progress, behavior:'instant'});
+    if (t < 1) {
+      requestAnimationFrame(advance);
+      return;
+    }
+    if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+    if (!target.hasAttribute('tabindex')) {
+      target.tabIndex = -1;
+      target.addEventListener('blur', () => target.removeAttribute('tabindex'), {once:true});
+    }
+    target.focus({preventScroll:true});
+    cancel();
+  }
+  requestAnimationFrame(advance);
+}, {capture:true});

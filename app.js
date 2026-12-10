@@ -1,14 +1,22 @@
 const menu = document.querySelector('.menu');
 const nav = document.querySelector('#navigation');
 const progress = document.querySelector('.scroll-progress span');
+const compactMenu = matchMedia('(max-width: 700px)');
 function toggleMenu(open) {
   nav.classList.toggle('open', open);
+  nav.inert = compactMenu.matches && !open;
   menu.setAttribute('aria-expanded', String(open));
   menu.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
 }
-menu.addEventListener('click', () => toggleMenu(menu.getAttribute('aria-expanded') !== 'true'));
+menu.addEventListener('click', event => {
+  const open = menu.getAttribute('aria-expanded') !== 'true';
+  toggleMenu(open);
+  if (open && event.detail === 0) nav.querySelector('a').focus({preventScroll:true});
+});
+compactMenu.addEventListener('change', () => toggleMenu(false));
+toggleMenu(false);
 document.addEventListener('click', event => {
-  if (!menu.contains(event.target)) toggleMenu(false);
+  if (!menu.contains(event.target) && !nav.contains(event.target)) toggleMenu(false);
 });
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && nav.classList.contains('open')) {
@@ -89,10 +97,6 @@ slider.addEventListener('input', () => slider.parentElement.style.setProperty('-
 const service = document.querySelector('#service');
 
 const output = document.querySelector('output');
-document.querySelectorAll('[data-service]').forEach(link => link.addEventListener('click', () => {
-  service.value = link.dataset.service;
-  output.textContent = '';
-}));
 const form = document.querySelector('form');
 form.addEventListener('change', () => output.textContent = '');
 form.addEventListener('submit', event => {
@@ -140,7 +144,7 @@ document.addEventListener('click', async event => {
   const limit = document.documentElement.scrollHeight - document.documentElement.clientHeight;
   const end = Math.max(0, Math.min(limit, start + target.getBoundingClientRect().top - headerHeight));
   const distance = end - start;
-  const duration = reduced.matches ? 380 : Math.min(1200, 800 + Math.abs(distance) * .14);
+  const duration = reduced.matches ? 0 : Math.min(1200, 800 + Math.abs(distance) * .14);
   let lastFrame;
   let elapsed = 0;
   function advance(now) {
@@ -148,7 +152,7 @@ document.addEventListener('click', async event => {
     // Delayed frames must not consume the entire visible transition.
     if (lastFrame !== undefined) elapsed += Math.min(64, Math.max(0, now - lastFrame));
     lastFrame = now;
-    const t = Math.abs(distance) < 1 ? 1 : Math.min(1, elapsed / duration);
+    const t = !duration || Math.abs(distance) < 1 ? 1 : Math.min(1, elapsed / duration);
     const progress = t * t * (3 - 2 * t);
     window.scrollTo({top:start + distance * progress, behavior:'instant'});
     if (t < 1) {

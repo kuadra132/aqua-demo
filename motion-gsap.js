@@ -27,7 +27,7 @@
     const lines = split ? split.lines : title.querySelectorAll('br, em');
     const introNodes = [kicker, ...(lines || []), intro, actions, film].filter(Boolean);
     gsap.from(introNodes, {
-      autoAlpha: 0,
+      opacity: 0,
       y: (i) => i < 3 ? 22 : 14,
       duration: 0.8,
       stagger: 0.075,
@@ -49,12 +49,12 @@
     });
 
     const reveals = gsap.utils.toArray('.section-head, .services article, .steps > div, .gallery figure, .philosophy, .faq details, .booking form');
-    gsap.set(reveals, { autoAlpha: 0, y: 24 });
+    gsap.set(reveals, { opacity: 0, y: 24 });
     ScrollTrigger.batch(reveals, {
       start: 'top 88%',
       once: true,
       onEnter: (batch) => gsap.to(batch, {
-        autoAlpha: 1,
+        opacity: 1,
         y: 0,
         duration: 0.72,
         stagger: 0.06,

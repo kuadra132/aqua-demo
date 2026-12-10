@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c1011"><meta name="description" content="Предварительный демонстрационный расчёт ухода с учётом класса автомобиля и дополнительных процедур.">
+<title>Калькулятор стоимости — AQUA</title>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="commercial.css">
+<script defer src="commercial.js"></script>
+</head><body class="aq-page" id="top">
+<a class="skip" href="#main">К содержанию</a>
+<header><div class="frame topbar"><a class="brand" href="index.html" aria-label="AQUA — главная"><img src="mark.svg" alt="" width="39" height="32">AQUA</a>
+<nav id="navigation" aria-label="Основная навигация"><a href="services.html">Услуги и цены</a><a href="calculator.html" aria-current="page">Калькулятор</a><a href="works.html">Кейсы</a><a href="approach.html">Технологии</a><a href="faq.html">FAQ</a></nav>
+<a class="header-cta" href="booking.html">Демозапись <span aria-hidden="true">↗</span></a>
+<button type="button" class="menu" aria-controls="navigation" aria-expanded="false" aria-label="Открыть меню"><i></i><i></i></button></div></header>
+<main id="main" tabindex="-1">
+<nav class="frame aq-crumb" aria-label="Путь к странице"><a href="index.html">Главная</a> <span aria-hidden="true">/</span> <span aria-current="page">Калькулятор стоимости</span></nav>
+<section class="frame aq-intro ">
+<div><p class="kicker"><b></b> ДЕМО / РАСЧЁТ</p><h1>Стоимость <em>ухода.</em></h1><p class="aq-lead">Ориентир по цене обновляется при выборе программы, класса автомобиля и дополнительных процедур.</p>
+</div></section><section class="frame aq-section aq-widget"><form id="aq-calculator" class="aq-panel" hidden autocomplete="off">
+<div class="aq-fields"><label>Программа<select name="plan"><optgroup label="Отдельные услуги"><option value="wash" data-price="3500" data-includes="">Детейлинг-мойка</option><option value="polish" data-price="18000" data-includes="decon">Полировка кузова</option><option value="coat" data-price="24000" data-includes="decon">Керамика</option></optgroup><optgroup label="Комплексные пакеты"><option value="essential" data-price="5500" data-includes="">Поддержание</option><option value="restore" data-price="19500" data-includes="decon">Коррекция</option><option value="protect" data-price="34500" data-includes="decon">Коррекция + керамика</option></optgroup></select></label>
+<label>Класс автомобиля<select name="vehicle"><option value="car" data-factor="100">Легковой автомобиль</option>
+<option value="suv" data-factor="120">Кроссовер / внедорожник</option><option value="van" data-factor="140">Минивэн / крупный внедорожник</option></select></label>
+</div><fieldset><legend>Дополнительные процедуры</legend><label class="aq-extra"><input type="checkbox" value="glass" name="extra" data-price="1800"><span>Гидрофоб для лобового стекла<small data-extra-note></small></span><strong>+1 800 ₽</strong></label><label class="aq-extra"><input type="checkbox" value="rims" name="extra" data-price="2400"><span>Защитный состав для лицевой части дисков<small data-extra-note></small></span><strong>+2 400 ₽</strong></label><label class="aq-extra"><input type="checkbox" value="decon" name="extra" data-price="2500"><span>Деконтаминация кузова<small data-extra-note></small></span><strong>+2 500 ₽</strong></label></fieldset></form><noscript>Для расчёта включите JavaScript. <a href="services.html#packages">Посмотреть цены пакетов</a></noscript>
+<aside class="aq-estimate"><p class="kicker">ПРЕДВАРИТЕЛЬНАЯ ДЕМОЦЕНА</p><output id="aq-total" aria-live="polite">3 500 ₽</output>
+<p id="aq-formula">3 500 ₽ × 1</p><p>Состояние лака и объём подготовки уточняются при осмотре.</p>
+<a class="btn" href="booking.html">Перейти к демозаписи <span aria-hidden="true">↗</span></a><a class="aq-link" href="services.html#packages">Сравнить пакеты <span aria-hidden="true">↗</span></a></aside></section>
+</main>
+<footer class="frame aq-footer"><div><a class="brand" href="index.html">AQUA</a><p>Демонстрационный детейлинг-центр. Цены, программы и кейсы приведены для портфолио.</p></div>
+<nav aria-label="Навигация в подвале"><a href="services.html">Услуги и цены</a><a href="calculator.html" aria-current="page">Калькулятор</a><a href="works.html">Кейсы</a><a href="approach.html">Технологии</a><a href="faq.html">FAQ</a></nav><a class="quiet" href="#top">Наверх ↑</a></footer>
+</body></html>

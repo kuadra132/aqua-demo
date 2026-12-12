@@ -25,9 +25,10 @@ document.addEventListener('keydown', event => {
   }
 });
 const frames = [
-  ['detail', 'Решётка Bentley под слоем пены'],
-  ['wash', 'Ручная мойка кузова струёй воды'],
-  ['coupe', 'Спорткар в открытом гараже']
+  ['foam', 'Bentley во время нанесения пены', 'Нанесение пены'],
+  ['detail', 'Решётка Bentley под слоем пены', 'Обработка решётки'],
+  ['wash', 'Ручная мойка кузова струёй воды', 'Ручная мойка'],
+  ['coupe', 'Спорткар в открытом гараже', 'В боксе']
 ];
 const cover = document.querySelector('#cover');
 const filmControls = document.querySelector('.film-control');
@@ -46,14 +47,19 @@ updateProgress();
 let current = 0;
 let requested = 0;
 let switching = false;
+let frameFade;
 async function changeFrame(step) {
   requested = (requested + step + frames.length) % frames.length;
-  if (switching) return;
+  if (switching) {
+    // When the visitor returns to the visible photo, reverse the live blend.
+    if (frameFade && (requested === current) !== (frameFade.playbackRate < 0)) frameFade.reverse();
+    return;
+  }
   switching = true;
   try {
     while (current !== requested) {
       const target = requested;
-      const [file, description] = frames[target];
+      const [file, description, label] = frames[target];
       const incoming = new Image();
       incoming.alt = '';
       incoming.className = 'previous-frame';
@@ -66,15 +72,23 @@ async function changeFrame(step) {
       if (requested !== target) continue;
       cover.after(incoming);
       if (!reduced.matches) {
-        const fade = incoming.animate([{opacity:0},{opacity:1}], {
-          duration:820, easing:'cubic-bezier(.3,0,.2,1)'
+        frameFade = incoming.animate([{opacity:0},{opacity:1}], {
+          duration:640, easing:'cubic-bezier(.3,0,.2,1)'
         });
-        await fade.finished;
+        await frameFade.finished;
+        const reversed = frameFade.playbackRate < 0;
+        frameFade = null;
+        if (reversed) {
+          incoming.remove();
+          continue;
+        }
       }
       cover.srcset = incoming.srcset;
       cover.src = incoming.src;
       cover.alt = description;
       current = target;
+      document.querySelector('#frame-name').textContent = label;
+      filmControls.style.setProperty('--position', current);
       document.querySelector('#count').textContent = String(current + 1).padStart(2, '0');
       try { await cover.decode(); } finally { incoming.remove(); }
     }
@@ -97,7 +111,14 @@ hero.addEventListener('pointermove', event => {
 });
 hero.addEventListener('pointerleave', () => sceneFrames.style.removeProperty('--shift'));
 const slider = document.querySelector('#slider');
-slider.addEventListener('input', () => slider.parentElement.style.setProperty('--pos', slider.value + '%'));
+function updateComparison() {
+  const before = slider.valueAsNumber;
+  slider.parentElement.style.setProperty('--pos', `${before}%`);
+  slider.setAttribute('aria-valuetext', `До — ${before}%, после — ${100 - before}%`);
+}
+slider.addEventListener('input', updateComparison);
+window.addEventListener('pageshow', updateComparison);
+updateComparison();
 const service = document.querySelector('#service');
 
 const output = document.querySelector('output');

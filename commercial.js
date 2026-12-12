@@ -58,7 +58,9 @@ if (aqForm) {
     }
     const selected = extras.filter(input => input.checked && !input.disabled);
     const additions = selected.reduce((sum, extra) => sum + Number(extra.dataset.price), 0);
-    return {base, factor, additions, selected, total:Math.round(base * factor) + additions};
+    const total = Math.round(base * factor) + additions;
+    if (aqBooking) document.querySelector('#booking-total').value = money(total);
+    return {base, factor, additions, selected, total};
   }
   applySelection();
 
@@ -126,13 +128,19 @@ if (aqForm) {
       if (index >= 2) renderSummary(index);
       const direction = index > step ? 1 : -1;
       step = index;
+      aqForm.style.setProperty('--step', Math.min(3, index + 1));
       steps.forEach((panel, i) => { panel.hidden = panel.inert = i !== index; });
       stepLabel.textContent = index === 3 ? 'Выбор завершён' : 'Шаг ' + (index + 1) + ' из 3 · ' + stepNames[index];
       back.hidden = index === 0 || index === 3;
       next.firstChild.textContent = nextLabels[index] + ' ';
       next.querySelector('span').textContent = index < 2 ? '→' : index === 2 ? '↗' : '↻';
       const heading = steps[index].querySelector('h2');
-      heading.focus();
+      heading.focus({preventScroll:true});
+      if (matchMedia('(max-width:760px)').matches) {
+        stepLabel.scrollIntoView({block:'start', behavior:aqReduced.matches ? 'instant' : 'smooth'});
+      } else {
+        heading.scrollIntoView({block:'nearest'});
+      }
       if (!aqReduced.matches) animation = steps[index].animate(
         [{opacity:.4, transform:'translateX(' + 8 * direction + 'px)'},{opacity:1,transform:'none'}],
         {duration:320,easing:'cubic-bezier(.22,.68,.15,1)'});
@@ -158,3 +166,4 @@ if (aqForm) {
     quote();
   }
 }
+

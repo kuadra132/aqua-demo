@@ -15,9 +15,10 @@
 <main id="main" tabindex="-1">
 <nav class="frame aq-crumb" aria-label="Путь к странице"><a href="index.html">Главная</a> <span aria-hidden="true">/</span> <span aria-current="page">Демонстрационная запись</span></nav>
 <section class="frame aq-intro ">
-<div><p class="kicker"><b></b> ДЕМО / ЗАПИСЬ</p><h1>Выберите <em>визит.</em></h1><p class="aq-lead">Пройдите три шага от выбора ухода до проверки деталей. Даты и время условные, контактные данные не нужны.</p>
+<div><p class="kicker"><b></b> ДЕМО / ЗАПИСЬ</p><h1>Запись <em>на уход</em></h1><p class="aq-lead">Выберите программу и время. Визит условный, контактные данные не нужны.</p>
 </div></section><section class="frame aq-section aq-widget aq-booking"><form id="aq-booking" class="aq-panel" hidden autocomplete="off">
 <p class="kicker" id="aq-step" role="status">Шаг 1 из 3 · Программа</p>
+<div class="aq-meter" aria-hidden="true"></div>
 <div data-aq-step><h2 tabindex="-1">Программа ухода</h2><div class="aq-fields"><label>Программа<select name="plan"><optgroup label="Отдельные услуги"><option value="wash" data-price="3500" data-includes="">Детейлинг-мойка</option><option value="polish" data-price="18000" data-includes="decon">Полировка кузова</option><option value="coat" data-price="24000" data-includes="decon">Керамика</option></optgroup><optgroup label="Комплексные пакеты"><option value="essential" data-price="5500" data-includes="">Поддержание</option><option value="restore" data-price="19500" data-includes="decon">Коррекция</option><option value="protect" data-price="34500" data-includes="decon">Коррекция + керамика</option></optgroup></select></label>
 <label>Класс автомобиля<select name="vehicle"><option value="car" data-factor="100">Легковой автомобиль</option>
 <option value="suv" data-factor="120">Кроссовер / внедорожник</option><option value="van" data-factor="140">Минивэн / крупный внедорожник</option></select></label>
@@ -33,8 +34,8 @@
 <p id="aq-form-error" role="alert"></p>
 <div class="aq-actions"><button class="aq-secondary" type="button" data-aq-back hidden><span aria-hidden="true">←</span> Назад</button><button class="btn" type="submit" data-aq-next>Далее <span aria-hidden="true">→</span></button></div></form>
 <noscript>Включите JavaScript, чтобы пройти пошаговую демозапись.</noscript>
-<aside class="aq-estimate"><p class="kicker">СЦЕНАРИЙ ВИЗИТА</p><h2>Перед уходом</h2><p>Для мойки достаточно выбрать удобный слот. Перед коррекцией или покрытием полезно оставить время на осмотр лака.</p><a class="aq-link" href="approach.html">Как проходит осмотр <span aria-hidden="true">↗</span></a></aside></section>
+<aside class="aq-estimate"><p class="kicker">СТОИМОСТЬ ПРОГРАММЫ</p><output id="booking-total" aria-live="polite"></output><h2>Перед уходом</h2><p>Для мойки достаточно выбрать удобный слот. Перед коррекцией или покрытием полезно оставить время на осмотр лака.</p><a class="aq-link" href="approach.html">Как проходит осмотр <span aria-hidden="true">↗</span></a></aside></section>
 </main>
-<footer class="frame aq-footer"><div><a class="brand" href="index.html">AQUA</a><p>Демонстрационный детейлинг-центр. Цены, программы и кейсы приведены для портфолио.</p></div>
+<footer class="frame aq-footer"><div><a class="brand" href="index.html"><img src="mark.svg" width="39" height="32" alt="">AQUA</a><p>Демонстрационный детейлинг-центр. Цены, программы и кейсы приведены для портфолио.</p></div>
 <nav aria-label="Навигация в подвале"><a href="services.html">Услуги и цены</a><a href="calculator.html">Калькулятор</a><a href="works.html">Кейсы</a><a href="approach.html">Технологии</a><a href="faq.html">FAQ</a></nav><a class="quiet" href="#top">Наверх ↑</a></footer>
 </body></html>

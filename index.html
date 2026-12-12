@@ -4,8 +4,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AQUA — премиальная автомойка и детейлинг</title>
 <meta name="description" content="Портфолио-концепт AQUA. Программы ручной мойки и детейлинга, сравнение покрытий и интерактивная демозапись.">
-<meta name="theme-color" content="#0c1011"><link rel="icon" href="mark.svg"><link rel="preload" href="media/oswald.ttf" as="font" type="font/ttf" crossorigin><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="commercial.css"><script defer src="vendor/gsap/gsap.min.js"></script><script defer src="vendor/gsap/ScrollTrigger.min.js"></script><script defer src="vendor/gsap/SplitText.min.js"></script><script defer src="app.js"></script><script defer src="motion-gsap.js"></script>
-<noscript><style>.film-control,.menu,.compare input,.submit{display:none}@media(max-width:700px){.topbar{height:auto;flex-wrap:wrap;padding-block:12px}.topbar nav{position:static;visibility:visible;opacity:1;transform:none;display:flex;flex-wrap:wrap;order:3;padding:0;gap:10px}.topbar nav a{border:0;padding:2px}}</style></noscript>
+<meta name="theme-color" content="#0c1011"><link rel="icon" href="mark.svg"><link rel="preload" href="fonts/manrope-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="commercial.css"><script defer src="vendor/gsap/gsap.min.js"></script><script defer src="vendor/gsap/ScrollTrigger.min.js"></script><script defer src="vendor/gsap/SplitText.min.js"></script><script defer src="app.js"></script><script defer src="motion-gsap.js"></script>
+<noscript><style>.film-control,.menu,.compare input,.compare-hint,.compare-handle,.submit{display:none}@media(max-width:700px){.topbar{height:auto;flex-wrap:wrap;padding-block:12px}.topbar nav{position:static;visibility:visible;opacity:1;transform:none;display:flex;flex-wrap:wrap;order:3;padding:0;gap:10px}.topbar nav a{border:0;padding:2px}}</style></noscript>
 </head>
 <body id="top"><div class="scroll-progress" aria-hidden="true"><span></span></div><a class="skip" href="#main">К содержанию</a>
 <header><div class="frame topbar">
@@ -15,10 +15,10 @@
 </div></header>
 <main id="main">
 <section class="hero" aria-label="Студия AQUA">
-<div class="scene"><div class="scene-frames"><img id="cover" src="media/detail.jpg" srcset="media/detail-720.jpg 720w, media/detail.jpg 1500w" sizes="(max-width:700px) 100vw, 78vw" alt="Крупный план решётки Bentley под слоем пены" fetchpriority="high"></div></div>
-<div class="frame hero-inner"><div class="hero-copy"><p class="kicker"><b></b> АВТОМОЙКА И ДЕТЕЙЛИНГ</p><h1>УХОД<br> <em>ЗА КУЗОВОМ</em></h1>
-<p class="intro">Регулярная ручная мойка, полировка мелких рисок и защита лакового покрытия керамикой.</p><div class="actions"><a class="btn" href="services.html">Услуги и цены <span aria-hidden="true">↗</span></a><a class="quiet" href="works.html">Смотреть кейсы <span aria-hidden="true">↗</span></a></div></div>
-<div class="film"><a class="film-title" href="#services">К услугам <span aria-hidden="true">↓</span></a><div class="film-control" role="group" aria-label="Фотографии студии"><span id="count" aria-live="polite">01</span><span class="track" aria-hidden="true"></span><span>03</span><button id="prev" aria-label="Предыдущий кадр"><span aria-hidden="true">←</span></button><button id="next" aria-label="Следующий кадр"><span aria-hidden="true">→</span></button></div></div></div></section>
+<div class="scene"><div class="scene-frames"><img id="cover" src="media/foam.jpg" srcset="media/foam-720.jpg 720w, media/foam.jpg 1500w" sizes="(max-width:700px) 100vw, 78vw" alt="Bentley во время нанесения пены" fetchpriority="high"></div></div>
+<div class="frame hero-inner"><div class="hero-copy"><p class="kicker"><b></b> СТУДИЯ УХОДА ЗА АВТОМОБИЛЕМ</p><h1>Детейлинг<br> <em>и мойка</em></h1>
+<p class="intro">Ручная мойка <strong>от 3 500 ₽</strong>, полировка кузова и керамическая защита лака.</p><div class="actions"><a class="btn" href="services.html">Услуги и цены <span aria-hidden="true">↗</span></a><a class="quiet" href="calculator.html">Рассчитать цену <span aria-hidden="true">↗</span></a></div></div>
+<div class="film"><a class="film-title" href="#services">К услугам <span aria-hidden="true">↓</span></a><div class="film-control" role="group" aria-label="Фотографии студии"><span id="frame-name">Нанесение пены</span><span id="count" aria-live="polite">01</span><span class="track" aria-hidden="true"></span><span>04</span><button id="prev" aria-label="Предыдущий кадр"><span aria-hidden="true">←</span></button><button id="next" aria-label="Следующий кадр"><span aria-hidden="true">→</span></button></div></div></div></section>
 <section id="services" class="frame section"><div class="section-head"><div><p class="kicker"><b></b> ПРОГРАММЫ УХОДА</p><h2>УСЛУГИ <em>И ЦЕНЫ</em></h2></div><p>Три программы для кузова. Цены в каталоге демонстрационные.</p></div>
 <div class="service-layout"><figure class="service-photo"><div><img src="media/wash.jpg" srcset="media/wash-720.jpg 720w, media/wash.jpg 1500w" sizes="(max-width:700px) 89vw, 38vw" loading="lazy" alt="Мойка кузова струёй воды"></div><figcaption>Смыв загрязнений перед ручной мойкой</figcaption></figure><div class="services">
 <article><div class="service-body"><small>ЭКСТЕРЬЕР</small><h3>Детейлинг-мойка</h3><p>Предварительная пена, ручная мойка варежкой и сушка кузова.</p><a href="service-wash.html" aria-label="Детейлинг-мойка: состав и цена"><strong>от 3 500 ₽</strong><span aria-hidden="true">↗</span></a></div></article>
@@ -26,13 +26,53 @@
 <article><div class="service-body"><small>ЗАЩИТА</small><h3>Керамика</h3><p>Подготовка поверхности и нанесение гидрофобного состава на лак.</p><a href="service-coat.html" aria-label="Керамика: состав и цена"><strong>от 24 000 ₽</strong><span aria-hidden="true">↗</span></a></div></article>
 </div></div><a class="quiet aq-home-link" href="services.html#packages">Сравнить пакеты <span aria-hidden="true">↗</span></a></section>
 <section id="approach" class="light"><div class="frame section split"><div><p class="kicker"><b></b> ПОДХОД AQUA</p><h2>СНАЧАЛА —<br><em>ДИАГНОСТИКА.</em></h2><figure class="inspection"><svg viewBox="0 0 460 118" role="img" aria-label="Схема осмотра лакового покрытия боковым светом"><g fill="none" stroke="currentColor"><path d="M16 95 Q185 57 441 80 M16 100 Q185 62 441 85" stroke-width="2"/><path d="m90 14 108 61 88-59 m-183-2 110 60 87-58 m-183-2 111 59 85-57" opacity=".7"/><path d="M212 19v75" stroke-dasharray="3 5"/></g></svg><figcaption>Осмотр лака в направленном свете</figcaption></figure></div><div class="steps"><div><small>01 / ОСМОТР</small><h3>Читаем поверхность</h3><p>Направленный свет помогает увидеть риски, пятна и участки с разной глубиной блеска.</p></div><div><small>02 / ПОДБОР</small><h3>Учитываем материал</h3><p>Для лака, дисков и наружного пластика подбираем отдельные составы и инструмент.</p></div><div><small>03 / КОНТРОЛЬ</small><h3>Проверяем под светом</h3><p>После сушки осматриваем стыки, кромки и отражение на каждой панели.</p></div></div></div></section>
-<section id="works" class="frame section"><div class="section-head"><div><p class="kicker"><b></b> ПРИМЕРЫ РАБОТ</p><h2>В <em>ДЕТАЛЯХ</em></h2></div><p>Мойка в процессе и блеск лака крупным планом. Иллюстрации для портфолио.</p></div>
+<section id="works" class="frame section"><div class="section-head"><div><p class="kicker"><b></b> ПРИМЕРЫ РАБОТ</p><h2>В <em>ДЕТАЛЯХ</em></h2></div><p>Мойка в процессе и блеск лака крупным планом. Иллюстрации для портфолио.<br><a class="aq-link" href="works.html">Смотреть кейсы <span aria-hidden="true">↗</span></a></p></div>
 <div class="gallery"><figure><img src="media/foam.jpg" srcset="media/foam-720.jpg 720w, media/foam.jpg 1500w" sizes="(max-width:700px) 90vw, 55vw" loading="lazy" alt="Пена на кузове и решётке Bentley"><figcaption><small>ПРОЦЕСС / МОЙКА</small><h3>Бесконтактная фаза</h3></figcaption></figure>
-<figure><div class="compare"><img src="media/gloss.jpg" srcset="media/gloss-720.jpg 720w, media/gloss.jpg 1500w" sizes="(max-width:700px) 90vw, 55vw" alt="Глянец капота" loading="lazy"><img class="before" src="media/gloss.jpg" srcset="media/gloss-720.jpg 720w, media/gloss.jpg 1500w" sizes="(max-width:700px) 90vw, 55vw" alt="" loading="lazy"><span class="tag left">До</span><span class="tag right">После</span><i class="divider"><b>‹ ›</b></i><input id="slider" type="range" min="0" max="100" value="50" aria-label="Доля изображения до полировки"></div><figcaption><small>ДО / ПОСЛЕ</small><h3>Глубина отражения</h3><p>Сдвиньте границу. Матовый эффект смоделирован на одной фотографии.</p></figcaption></figure></div></section>
+<figure class="polish-comparison" aria-labelledby="polish-comparison-title">
+  <figcaption class="compare-caption">
+    <h3 id="polish-comparison-title">Как меняется блеск лака</h3>
+    <p class="compare-hint" id="polish-comparison-hint">Передвиньте ползунок, чтобы сравнить результат</p>
+    <p class="compare-note" id="polish-comparison-note">Симуляция на одном фото. Помутнение и мелкие риски на лаке смоделированы.</p>
+  </figcaption>
+  <div class="compare">
+    <svg class="compare-photo" viewBox="0 350 630 435" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Один и тот же чёрный капот. Слева рассеянные отражения и мелкие риски, справа чёткие отражения на глянцевом лаке.">
+      <defs>
+        <filter id="polish-haze" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+          <feGaussianBlur stdDeviation="3"/>
+          <feComponentTransfer>
+            <feFuncR type="linear" slope=".74" intercept=".11"/>
+            <feFuncG type="linear" slope=".76" intercept=".12"/>
+            <feFuncB type="linear" slope=".79" intercept=".13"/>
+          </feComponentTransfer>
+        </filter>
+        <filter id="polish-mask-edge"><feGaussianBlur stdDeviation="14"/></filter>
+        <mask id="polish-paint" maskUnits="userSpaceOnUse" x="0" y="338" width="510" height="465">
+          <path fill="white" filter="url(#polish-mask-edge)" d="M-50 355 Q95 340 226 352 Q358 355 445 385 Q415 428 356 475 Q314 511 294 562 Q292 621 325 665 Q280 708 167 747 Q59 783-50 803Z"/>
+        </mask>
+      </defs>
+      <image id="polish-photo" href="media/gloss-720.jpg" width="720" height="1080"/>
+    </svg>
+    <div class="compare-before" aria-hidden="true">
+      <svg class="compare-photo" viewBox="0 350 630 435" preserveAspectRatio="xMidYMid slice" focusable="false">
+        <use href="#polish-photo" filter="url(#polish-haze)" mask="url(#polish-paint)"/>
+        <g fill="none" stroke="#d3dde1" stroke-width=".8" opacity=".24" mask="url(#polish-paint)">
+          <path d="M24 493q14-13 30-22m12-6q15-9 32-13 M37 511q15-12 30-19 M10 532q12-15 29-29m9-7 11-7 M73 521q16-10 34-17m9-3 13-5 M104 518q14-11 30-17 M23 462q13-9 28-14 M112 453q14-5 30-8 M18 540q10-10 21-16 M190 573q15-13 32-20m7-3 12-4 M216 584q12-9 27-14 M230 590q11-7 24-11 M62 662q13-12 27-22m7-5 13-8 M100 646q15-14 32-24 M58 681q12-12 26-21 M142 642q13-11 28-17"/>
+        </g>
+      </svg>
+    </div>
+    <span class="compare-tag compare-tag-before">До</span>
+    <span class="compare-tag compare-tag-after">После</span>
+    <span class="compare-divider" aria-hidden="true"></span>
+    <span class="compare-handle" aria-hidden="true">
+      <svg viewBox="0 0 28 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3-5 5 5 5M20 3l5 5-5 5"/></svg>
+    </span>
+    <input id="slider" type="range" min="0" max="100" step="1" value="50" aria-labelledby="polish-comparison-title" aria-describedby="polish-comparison-hint polish-comparison-note" aria-valuetext="До — 50%, после — 50%">
+  </div>
+</figure></div></section>
 <aside class="philosophy"><img src="media/night.jpg" loading="lazy" alt="Свет фар тёмного автомобиля в гараже"><div><p class="kicker"><b></b> ФИЛОСОФИЯ AQUA</p><h2>ТИШИНА <em>ЛИНИЙ.</em></h2><p>По отражению полосы света на крыле видно, где лак помутнел. С такого взгляда на кузов начинается уход.</p></div></aside><section class="frame section split faq"><div><p class="kicker"><b></b> ПЕРЕД ВИЗИТОМ</p><h2>ЕСТЬ <em>ВОПРОСЫ?</em></h2></div><div>
 <details><summary>Как выбрать программу?</summary><p>Для регулярного ухода подойдёт мойка. Если на лаке заметны мелкие риски, начните с осмотра перед полировкой. Керамику наносят на подготовленную поверхность.</p></details>
 <details><summary>От чего зависит стоимость?</summary><p>От габаритов автомобиля, состояния покрытия и объёма подготовки. В каталоге указаны условные стартовые цены для примера.</p></details>
 <details><summary>Можно ли записаться на реальный визит?</summary><p>AQUA — демонстрационный проект. Форма показывает сценарий выбора услуги и времени. Реальное бронирование недоступно.</p></details></div></section>
 <section id="booking" class="booking"><div class="frame section split"><div><p class="kicker"><b></b> ДЕМОНСТРАЦИОННАЯ ФОРМА</p><h2>ЗАПИСЬ<br><em>НА УХОД.</em></h2><p>Выберите программу и удобное время. Это пример записи без телефона и личных данных.</p><a class="quiet aq-home-link" href="booking.html">Пошаговая демозапись <span aria-hidden="true">↗</span></a></div>
-<form><label for="service">Услуга</label><select id="service"><option value="wash">Детейлинг-мойка</option><option value="polish">Полировка кузова</option><option value="coat">Керамика</option></select><fieldset><legend>Время визита</legend><div class="slots"><label><input type="radio" name="time" value="10:00" checked><span>10:00</span></label><label><input type="radio" name="time" value="14:00" ><span>14:00</span></label><label><input type="radio" name="time" value="18:00" ><span>18:00</span></label></div></fieldset><button class="btn submit" type="submit">Завершить демозапись <span>↗</span></button><noscript>Для интерактивной демозаписи включите JavaScript.</noscript><output role="status"></output></form></div></section></main>
-<footer id="contacts" class="frame"><div><a class="brand" href="#top"><img src="mark.svg" width="39" height="32" alt="">AQUA</a><p>Демонстрационный детейлинг-центр</p></div><div><strong>Контакты</strong><p>Проект для портфолио.<br>Приём клиентов и звонков не ведётся.</p></div><a class="quiet" href="#top">Наверх ↑</a></footer></body></html>
+<form><label for="service">Услуга</label><select id="service"><option value="wash">Детейлинг-мойка · от 3 500 ₽</option><option value="polish">Полировка · от 18 000 ₽</option><option value="coat">Керамика · от 24 000 ₽</option></select><fieldset><legend>Время визита</legend><div class="slots"><label><input type="radio" name="time" value="10:00" checked><span>10:00</span></label><label><input type="radio" name="time" value="14:00" ><span>14:00</span></label><label><input type="radio" name="time" value="18:00" ><span>18:00</span></label></div></fieldset><button class="btn submit" type="submit">Завершить демозапись <span>↗</span></button><noscript>Для интерактивной демозаписи включите JavaScript.</noscript><output role="status"></output></form></div></section></main>
+<footer id="contacts" class="frame"><div><a class="brand" href="#top"><img src="mark.svg" width="39" height="32" alt="">AQUA</a><p>Демонстрационный детейлинг-центр</p></div><div><strong>Контакты</strong><p>Проект для портфолио.<br>Приём клиентов и звонков не ведётся.</p></div><nav aria-label="В подвале"><a href="services.html">Услуги и цены</a><a href="works.html">Кейсы</a><a href="faq.html">FAQ</a></nav><a class="quiet" href="#top">Наверх ↑</a></footer></body></html>
